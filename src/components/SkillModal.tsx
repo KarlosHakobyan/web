@@ -79,9 +79,12 @@ const SkillModal = ({
         <div className="skill-modal-line" />
 
         <div className="skill-modal-header">
-          <div className="skill-modal-icon">
-            ✦
-          </div>
+         <div className="skill-modal-icon">
+  <img
+    src="https://img.icons8.com/?size=100&id=NK7WZ47r1Kwf&format=png&color=000000"
+    alt="Skill icon"
+  />
+</div>
 
           <div>
             <span className="skill-modal-category">
@@ -97,28 +100,7 @@ const SkillModal = ({
         <p className="skill-modal-description">
           {skill.description}
         </p>
-
-        <div className="skill-modal-experience">
-          <div className="skill-modal-experience-header">
-            <span>
-              EXPERIENCE
-            </span>
-
-            <span>
-              {skill.level}%
-            </span>
-          </div>
-
-          <div className="skill-progress">
-            <div
-              className="skill-progress-value"
-              style={{
-                width: `${skill.level}%`,
-              }}
-            />
-          </div>
-        </div>
-
+        
         <div className="skill-modal-details">
           {skill.details.map(
             (detail) => (

@@ -3,7 +3,7 @@ import {
   HiSun,
 } from 'react-icons/hi'
 
-import { useTheme } from '../context/ThemeContext'
+import { useTheme } from '../context/useTheme'
 
 const ThemeToggle = () => {
   const {

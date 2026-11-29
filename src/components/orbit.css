@@ -1,0 +1,515 @@
+
+/* ========================================
+   ORBIT WRAPPER
+======================================== */
+
+.orbit-wrapper {
+  --orbit-radius: 215px;
+
+  position: relative;
+  width: 520px;
+  height: 520px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  isolation: isolate;
+}
+
+/* ========================================
+   CENTER PROFILE
+======================================== */
+
+.orbit-center-ring {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 50%;
+
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.08);
+}
+
+.orbit-center {
+  position: relative;
+  z-index: 2;
+
+  width: 180px;
+  height: 180px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+
+  box-shadow:
+    0 0 40px rgba(56, 189, 248, 0.3),
+    0 0 80px rgba(56, 189, 248, 0.2);
+}
+
+.orbit-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================================
+   ROTATING ORBIT
+======================================== */
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  animation: orbitRotate 30s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring::before {
+  content: '';
+
+  position: absolute;
+  inset: 40px;
+
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  border-radius: 50%;
+
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+/* ========================================
+   ORBIT CARDS
+======================================== */
+
+.orbit-item {
+  position: absolute;
+  z-index: 3;
+
+  left: 50%;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+  min-height: 46px;
+
+  border-radius: 999px;
+
+  background: rgba(15, 23, 42, 0.94);
+
+  border: 1px solid rgba(148, 163, 184, 0.16);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  color: #f8fafc;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  animation: orbitCounterRotate 30s linear infinite;
+
+  will-change: transform;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.orbit-item:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+
+  background: rgba(15, 23, 42, 0.98);
+
+  box-shadow:
+    0 10px 35px rgba(56, 189, 248, 0.2);
+}
+
+/* ========================================
+   TECHNOLOGY LOGOS
+======================================== */
+
+.orbit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+}
+
+.orbit-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition: transform 0.3s ease;
+}
+
+.orbit-item:hover .orbit-logo {
+  transform: scale(1.15);
+}
+
+.orbit-label {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* ========================================
+   9 TECHNOLOGIES - EVEN CIRCULAR LAYOUT
+
+   Every card has a 40-degree interval.
+   No manually isolated Web3 position.
+======================================== */
+
+/* 1 - TOP */
+
+.orbit-item-1 {
+  translate: -50% calc(-50% - var(--orbit-radius));
+}
+
+/* 2 - TOP RIGHT */
+
+.orbit-item-2 {
+  translate:
+    calc(-50% + 138px)
+    calc(-50% - 165px);
+}
+
+/* 3 - RIGHT UPPER */
+
+.orbit-item-3 {
+  translate:
+    calc(-50% + 212px)
+    calc(-50% - 37px);
+}
+
+/* 4 - RIGHT LOWER */
+
+.orbit-item-4 {
+  translate:
+    calc(-50% + 185px)
+    calc(-50% + 110px);
+}
+
+/* 5 - BOTTOM RIGHT */
+
+.orbit-item-5 {
+  translate:
+    calc(-50% + 74px)
+    calc(-50% + 202px);
+}
+
+/* 6 - BOTTOM LEFT */
+
+.orbit-item-6 {
+  translate:
+    calc(-50% - 74px)
+    calc(-50% + 202px);
+}
+
+/* 7 - LEFT LOWER */
+
+.orbit-item-7 {
+  translate:
+    calc(-50% - 185px)
+    calc(-50% + 110px);
+}
+
+/* 8 - LEFT UPPER */
+
+.orbit-item-8 {
+  translate:
+    calc(-50% - 212px)
+    calc(-50% - 37px);
+}
+
+/* 9 - TOP LEFT */
+
+.orbit-item-9 {
+  translate:
+    calc(-50% - 138px)
+    calc(-50% - 165px);
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+body.light-theme .orbit-item {
+  background: rgba(255, 255, 255, 0.94);
+
+  border-color: rgba(15, 23, 42, 0.1);
+
+  color: #1e293b;
+
+  box-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.light-theme .orbit-item:hover {
+  border-color: rgba(14, 165, 233, 0.5);
+
+  box-shadow:
+    0 12px 30px rgba(14, 165, 233, 0.18);
+}
+
+body.light-theme .orbit-center-ring {
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+body.light-theme .orbit-ring::before {
+  border-color: rgba(14, 165, 233, 0.3);
+
+  box-shadow:
+    0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .orbit-wrapper {
+    --orbit-radius: 190px;
+
+    width: 460px;
+    height: 460px;
+  }
+
+  .orbit-center {
+    width: 160px;
+    height: 160px;
+  }
+
+  .orbit-center-ring {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-item {
+    padding: 8px 11px;
+    min-height: 42px;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .orbit-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .orbit-item-1 {
+    translate: -50% calc(-50% - 190px);
+  }
+
+  .orbit-item-2 {
+    translate:
+      calc(-50% + 122px)
+      calc(-50% - 146px);
+  }
+
+  .orbit-item-3 {
+    translate:
+      calc(-50% + 187px)
+      calc(-50% - 33px);
+  }
+
+  .orbit-item-4 {
+    translate:
+      calc(-50% + 163px)
+      calc(-50% + 97px);
+  }
+
+  .orbit-item-5 {
+    translate:
+      calc(-50% + 65px)
+      calc(-50% + 178px);
+  }
+
+  .orbit-item-6 {
+    translate:
+      calc(-50% - 65px)
+      calc(-50% + 178px);
+  }
+
+  .orbit-item-7 {
+    translate:
+      calc(-50% - 163px)
+      calc(-50% + 97px);
+  }
+
+  .orbit-item-8 {
+    translate:
+      calc(-50% - 187px)
+      calc(-50% - 33px);
+  }
+
+  .orbit-item-9 {
+    translate:
+      calc(-50% - 122px)
+      calc(-50% - 146px);
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .orbit-wrapper {
+    --orbit-radius: 145px;
+
+    width: min(100%, 350px);
+    height: 350px;
+  }
+
+  .orbit-center {
+    width: 120px;
+    height: 120px;
+  }
+
+  .orbit-center-ring {
+    width: 220px;
+    height: 220px;
+  }
+
+  .orbit-ring::before {
+    inset: 30px;
+  }
+
+  .orbit-item {
+    min-height: 34px;
+
+    padding: 6px 8px;
+    gap: 5px;
+
+    font-size: 9px;
+  }
+
+  .orbit-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .orbit-item-1 {
+    translate: -50% calc(-50% - 145px);
+  }
+
+  .orbit-item-2 {
+    translate:
+      calc(-50% + 93px)
+      calc(-50% - 111px);
+  }
+
+  .orbit-item-3 {
+    translate:
+      calc(-50% + 143px)
+      calc(-50% - 25px);
+  }
+
+  .orbit-item-4 {
+    translate:
+      calc(-50% + 124px)
+      calc(-50% + 74px);
+  }
+
+  .orbit-item-5 {
+    translate:
+      calc(-50% + 49px)
+      calc(-50% + 136px);
+  }
+
+  .orbit-item-6 {
+    translate:
+      calc(-50% - 49px)
+      calc(-50% + 136px);
+  }
+
+  .orbit-item-7 {
+    translate:
+      calc(-50% - 124px)
+      calc(-50% + 74px);
+  }
+
+  .orbit-item-8 {
+    translate:
+      calc(-50% - 143px)
+      calc(-50% - 25px);
+  }
+
+  .orbit-item-9 {
+    translate:
+      calc(-50% - 93px)
+      calc(-50% - 111px);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-item {
+    animation: none;
+  }
+
+  .orbit-item,
+  .orbit-logo {
+    transition: none;
+  }
+}

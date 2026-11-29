@@ -1,35 +1,26 @@
+
 import {
-  createContext,
-  useContext,
   useEffect,
   useState,
   type ReactNode,
 } from 'react'
 
-interface ThemeContextType {
-  darkMode: boolean
-  toggleTheme: () => void
-}
+import { ThemeContext } from './theme-context.ts'
 
-const ThemeContext =
-  createContext<ThemeContextType | null>(null)
+interface ThemeProviderProps {
+  children: ReactNode
+}
 
 export const ThemeProvider = ({
   children,
-}: {
-  children: ReactNode
-}) => {
-  const [darkMode, setDarkMode] =
-    useState(true)
-
-  useEffect(() => {
-    const savedTheme =
-      localStorage.getItem('theme')
-
-    if (savedTheme === 'light') {
-      setDarkMode(false)
+}: ThemeProviderProps) => {
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') {
+      return true
     }
-  }, [])
+
+    return localStorage.getItem('theme') !== 'light'
+  })
 
   useEffect(() => {
     document.body.classList.remove(
@@ -38,9 +29,7 @@ export const ThemeProvider = ({
     )
 
     document.body.classList.add(
-      darkMode
-        ? 'dark-theme'
-        : 'light-theme',
+      darkMode ? 'dark-theme' : 'light-theme',
     )
 
     localStorage.setItem(
@@ -63,17 +52,4 @@ export const ThemeProvider = ({
       {children}
     </ThemeContext.Provider>
   )
-}
-
-export const useTheme = () => {
-  const context =
-    useContext(ThemeContext)
-
-  if (!context) {
-    throw new Error(
-      'useTheme must be used inside ThemeProvider',
-    )
-  }
-
-  return context
 }

@@ -30,6 +30,11 @@ import project26 from '../assets/projects/project26.png'
 import project27 from '../assets/projects/project27.png'
 import project28 from '../assets/projects/project28.png'
 import project29 from '../assets/projects/project29.png'
+import project30 from '../assets/projects/project30.png'
+import project31 from '../assets/projects/project31.png'
+import project32 from '../assets/projects/project32.png'
+import project33 from '../assets/projects/project33.png'
+
 
 const projects = [
   {
@@ -359,6 +364,83 @@ const projects = [
     demo:
       'https://karloshakobyan.github.io/BettingCalculator/',
   },
+
+
+ {
+    title: 'Probability & Expected Value (EV) Simulator',
+
+    image: project30,
+
+    description:
+      'Interactive Monte Carlo simulator and Expected Value (EV) calculator for modeling probabilistic outcomes (p_i,x_i), variance/standard deviation, bankroll trajectories, and Theory vs. Practice convergence over distance.Built with vanilla HTML5, CSS3, JavaScript (ES6+), and Chart.js with zero build steps or external dependencies required.',
+
+    github:
+      'https://github.com/KarlosHakobyan/PEV_Simulator',
+    demo:
+      'https://karloshakobyan.github.io/PEV_Simulator/',
+  },
+
+{
+    title: 'Compound Interest & DCA Calculator',
+
+    image: project31,
+
+    description:
+      'An interactive web dashboard for modeling Compound Interest, Dollar-Cost Averaging (DCA), Average Buy Price, and multi-year portfolio growth. Built with plain HTML5, CSS3, JavaScript (ES6+), and Chart.js with zero build steps or server dependencies.',
+
+    github:
+      'https://github.com/KarlosHakobyan/DCA_Calculator',
+    demo:
+      'https://karloshakobyan.github.io/DCA_Calculator/',
+  },
+
+{
+    title: 'Unit Economics & Break-even Dashboard (CAC / LTV / Break-even)',
+
+    image: project32,
+
+    description:
+      'Interactive web-based calculator and analytics dashboard for modeling Unit Economics, Customer Acquisition Cost (CAC), Lifetime Value (LTV), and Break-even Point (BEP) in real time. Built with vanilla HTML5, CSS3, JavaScript (ES6+), and Chart.js with zero build steps required.',
+
+    github:
+      'https://github.com/KarlosHakobyan/Unit_Economy_Dashboard',
+    demo:
+      'https://karloshakobyan.github.io/Unit_Economy_Dashboard/',
+  },
+
+{
+    title: 'PESTLE Calculator',
+
+    image: project33,
+
+    description:
+      'A web application for strategic macro-environment analysis using the PESTLE framework (Political, Economic, Social, Technological, Legal, Environmental), featuring weighted scoring, interactive HTML5 Canvas charts, multi-language support (RU / EN / HY), light and dark themes, and report exports.',
+
+    github:
+      'https://github.com/KarlosHakobyan/PESTLE_Calculator',
+    demo:
+      'https://karloshakobyan.github.io/PESTLE_Calculator/',
+  },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   {
     title: 'Coin Casino',
