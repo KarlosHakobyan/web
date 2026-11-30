@@ -1,8 +1,10 @@
+
 import CursorGlow from './components/CursorGlow'
 import Navbar from './components/Navbar'
 import ScrollProgress from './components/ScrollProgress'
 import SpaceBackground from './components/SpaceBackground'
 import Stars from './components/Stars'
+import CometField from './components/CometField'
 
 import Hero from './sections/Hero'
 import About from './sections/About'
@@ -23,6 +25,8 @@ const App = () => {
 
       <SpaceBackground />
 
+      <CometField />
+
       <Navbar />
 
       <Hero />
@@ -40,8 +44,8 @@ const App = () => {
       <Contact />
 
       <footer className="footer">
-  © Karlos Hakobyan / 2026
-</footer>
+        © Karlos Hakobyan / 2026
+      </footer>
     </>
   )
 }
