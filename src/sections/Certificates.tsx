@@ -8,6 +8,7 @@ import cert1 from '../assets/certificates/cert1.png'
 import cert2 from '../assets/certificates/cert2.png'
 import cert3 from '../assets/certificates/cert3.png'
 import cert4 from '../assets/certificates/cert4.png'
+import cert5 from '../assets/certificates/cert5.png'
 
 const certificates = [
   {
@@ -21,13 +22,18 @@ const certificates = [
   },
 
   {
-    title: 'Financial literacy',
-    image: cert3,
+    title: 'C# Certificate',
+    image: cert5,
   },
 
   {
     title: 'Foundational C#',
     image: cert4,
+  },
+
+  {
+    title: 'Financial literacy',
+    image: cert3,
   },
 ]
 

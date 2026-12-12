@@ -34,9 +34,54 @@ import project30 from '../assets/projects/project30.png'
 import project31 from '../assets/projects/project31.png'
 import project32 from '../assets/projects/project32.png'
 import project33 from '../assets/projects/project33.png'
+import project34 from '../assets/projects/project34.png'
+import project35 from '../assets/projects/project35.png'
+import project36 from '../assets/projects/project36.png'
+import project37 from '../assets/projects/project37.png'
+import project38 from '../assets/projects/project38.png'
+import project39 from '../assets/projects/project39.png'
+import project40 from '../assets/projects/project40.png'
+type Project = {
+  title: string
+  image?: string
+  description: string
+  github: string
+  demo?: string
+}
+
+const projects: Project[] = [
+
+   {
+    title: 'Golf Parser',
+
+    image: project34,
+
+    description:
+      'Full-stack Golf tournament leaderboard importer and calculation workspace. Backend: ASP.NET Core 8 Web API, EF Core, SQL Server. Parsing: HttpClient + AngleSharp; Playwright-ready source adapter boundary. Frontend: React + TypeScript + Vite. \n Login: Karlos \n Password: Karlos12345#',
+
+    github:
+      'https://github.com/KarlosHakobyan/GolfParser',
+
+    demo:
+      'https://golfparser.pages.dev/',
+  },
 
 
-const projects = [
+ {
+    title: 'NutriLife',
+
+    image: project35,
+
+    description:
+      'NutriLife is a nutrition and healthy-lifestyle web application built with a React + TypeScript frontend and an ASP.NET Core Web API backend. It brings together nutrition calculations, healthy recipes, personal profile management, weight tracking, and role-based content administration.',
+
+    github:
+      'https://github.com/KarlosHakobyan/NutriLife',
+
+    demo:
+      'https://karloshakobyan.github.io/NutriLife/',
+  },
+
   {
     title: 'Smart Home Automation System',
 
@@ -67,6 +112,38 @@ const projects = [
       'https://karloshakobyan.github.io/SocialRecommender/web',
   },
 
+
+   {
+    title: 'NexusManagement',
+
+    image: project36,
+
+    description:
+      'NexusManagement is a multi-layer task and project management platform built with .NET 8, ASP.NET Core Web API, Blazor WebAssembly, Entity Framework Core, SQL Server, ASP.NET Core Identity, JWT Authentication, and SignalR. The application provides a centralized workspace for managing projects, assigning tasks, tracking progress, collaborating with team members, and controlling user access through role-based permissions.',
+
+    github:
+      'https://github.com/KarlosHakobyan/NexusManagement',
+
+    demo:
+      'https://karloshakobyan.github.io/NexusManagement/',
+  },
+
+
+{
+    title: 'StockPilot',
+
+    image: project37,
+
+    description:
+      'StockPilot is an offline-first Windows desktop inventory management application built with C# 14, .NET 10, WPF, MVVM, Entity Framework Core, and SQL Server. It provides a local workspace for managing a product catalog, monitoring inventory indicators, reviewing reference data, and archiving/restoring products.',
+
+    github:
+      'https://github.com/KarlosHakobyan/StockPilot',
+
+    demo:
+      'https://karloshakobyan.github.io/StockPilot/',
+  },
+
   {
     title: 'Restaurant Reservation System',
 
@@ -81,6 +158,54 @@ const projects = [
     demo:
       'https://karloshakobyan.github.io/Restaurant_Reservation_System/',
   },
+
+  {
+    title: 'Asp.Net Practice',
+
+    image: project38,
+
+    description:
+      'A multi-layered ASP.NET Core application built to practice backend development, RESTful APIs, authentication, authorization, and software architecture using C# and .NET 8.  AspNet Practice is a web application that combines ASP.NET Core MVC and Web API in a unified hosting environment.  The project follows a layered architecture to separate presentation, business logic, data access, and domain responsibilities. It also demonstrates JWT-based authentication, role-based authorization, and Entity Framework Core integration with Microsoft SQL Server.',
+
+    github:
+      'https://github.com/KarlosHakobyan/AspNet_Practice',
+
+    demo:
+      'https://karloshakobyan.github.io/AspNet_Practice/',
+  },
+
+
+  {
+    title: 'Smart Terminal',
+
+    image: project39,
+
+    description:
+      'A lightweight C#/.NET 8 console application for managing users and tasks. The project demonstrates object-oriented programming, service-oriented design, dependency injection, asynchronous operations, LINQ queries, input validation, and JSON-based local persistence.',
+
+    github:
+      'https://github.com/KarlosHakobyan/SmartTerminal',
+
+    demo:
+      'https://karloshakobyan.github.io/SmartTerminal/',
+  },
+
+
+  {
+    title: 'Commerce Sphere',
+
+    image: project40,
+
+    description:
+      'CommerceSphere is a portfolio e-commerce backend built with C# 14, .NET 10, ASP.NET Core Minimal APIs, Entity Framework Core 10, SQL Server and YARP. The solution is organized as independently runnable services behind a reverse-proxy API Gateway.Project status: Working development foundation. Identity/JWT authentication, role-aware Catalog access, order checkout and a simulated payment flow are implemented. Inventory and Notifications currently expose basic CRUD-style APIs. RabbitMQ/Redis infrastructure and a target event-driven architecture are present in the repository, but the current service code does not yet implement the complete asynchronous workflow.',
+
+    github:
+      'https://github.com/KarlosHakobyan/CommerceSphere',
+
+    demo:
+      'https://karloshakobyan.github.io/CommerceSphere/',
+  },
+
 
   {
     title: 'IT Faculty Page on the NPUA Website',
@@ -421,26 +546,6 @@ const projects = [
     demo:
       'https://karloshakobyan.github.io/PESTLE_Calculator/',
   },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   {
     title: 'Coin Casino',
