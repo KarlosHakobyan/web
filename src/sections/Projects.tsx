@@ -1,5 +1,6 @@
 import FadeIn from '../components/FadeIn'
 import TiltCard from '../components/TiltCard'
+import { useEffect, useState } from 'react'
 
 import project1 from '../assets/projects/project1.png'
 import project2 from '../assets/projects/project2.png'
@@ -659,6 +660,30 @@ const projects: Project[] = [
 ]
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+
+  const closeModal = () => {
+    setSelectedProject(null)
+  }
+
+  useEffect(() => {
+    if (!selectedProject) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProject(null)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [selectedProject])
+
   return (
     <section id="projects">
       <div className="container">
@@ -671,14 +696,29 @@ const Projects = () => {
             {projects.map((project) => (
               <TiltCard key={project.title}>
                 <div className="project-card">
-
                   {project.image && (
-                    <div className="project-image-wrapper">
+                    <div
+                      className="project-image-wrapper"
+                      onClick={() => setSelectedProject(project)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          setSelectedProject(project)
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View ${project.title} image`}
+                    >
                       <img
                         src={project.image}
                         alt={project.title}
                         className="project-image"
                       />
+
+                      <div className="project-image-hint">
+                        <span>View image</span>
+                      </div>
                     </div>
                   )}
 
@@ -691,7 +731,6 @@ const Projects = () => {
                   </p>
 
                   <div className="project-buttons">
-
                     <a
                       href={project.github}
                       target="_blank"
@@ -713,13 +752,43 @@ const Projects = () => {
                         </button>
                       </a>
                     )}
-
                   </div>
-
                 </div>
               </TiltCard>
             ))}
           </div>
+
+          {selectedProject?.image && (
+            <div
+              className="certificate-modal-overlay"
+              onClick={closeModal}
+              role="presentation"
+            >
+              <div
+                className="certificate-modal project-preview-modal"
+                onClick={(event) => event.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${selectedProject.title} image preview`}
+              >
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="certificate-modal-image"
+                />
+
+                <h3>{selectedProject.title}</h3>
+
+                <button
+                  type="button"
+                  className="primary-btn project-preview-close"
+                  onClick={closeModal}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
         </FadeIn>
       </div>
     </section>

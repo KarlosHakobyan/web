@@ -2182,3 +2182,148 @@ body.light-theme
     grid-template-columns: 1fr;
   }
 }
+
+/* Project image preview */
+
+.project-image-wrapper {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.project-image-wrapper img {
+  transition: transform 0.35s ease;
+}
+
+.project-image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+.project-image-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project-image-wrapper:hover .project-image-hint {
+  opacity: 1;
+}
+
+.project-image-hint span {
+  padding: 11px 22px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 30px;
+  color: white;
+  background: rgba(15,23,42,0.7);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+.project-preview-modal {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.project-preview-modal .certificate-modal-image {
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.project-preview-modal h3 {
+  color: white;
+}
+
+.project-preview-close {
+  min-width: 140px;
+}
+
+@media (max-width: 600px) {
+  .certificate-modal-overlay {
+    padding: 15px;
+  }
+
+  .project-preview-modal {
+    padding: 18px;
+  }
+
+  .project-preview-modal h3 {
+    font-size: 23px;
+  }
+}
+
+/* Certificate image preview — centered button */
+
+.certificate-image-wrapper {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.certificate-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background: rgba(2, 6, 23, 0.48);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.certificate-image-wrapper::after {
+  content: 'View image';
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+
+  transform: translate(-50%, -40%);
+
+  padding: 11px 24px;
+  min-width: 138px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(203, 213, 225, 0.5);
+  border-radius: 30px;
+
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  pointer-events: none;
+}
+
+.certificate-image-wrapper:hover::before {
+  opacity: 1;
+}
+
+.certificate-image-wrapper:hover::after {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.certificate-image {
+  transition: transform 0.5s ease;
+}
+
+.certificate-image-wrapper:hover .certificate-image {
+  transform: scale(1.05);
+}
